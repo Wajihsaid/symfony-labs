@@ -21,9 +21,11 @@ class UserAuthenticator extends AbstractLoginFormAuthenticator
     use TargetPathTrait;
 
     public const LOGIN_ROUTE = 'app_login';
+    private UrlGeneratorInterface $urlGenerator;
 
-    public function __construct(private UrlGeneratorInterface $urlGenerator)
+    public function __construct(UrlGeneratorInterface $urlGenerator)
     {
+        $this->urlGenerator = $urlGenerator;
     }
 
     public function authenticate(Request $request): Passport
@@ -50,7 +52,7 @@ class UserAuthenticator extends AbstractLoginFormAuthenticator
 
         $user=$token->getUser();
         if(in_array('ROLE_ADMIN',$user->getRoles(),true)){
-            return new RedirectResponse($this->urlGenerator->generate('dashbord'));
+            return new RedirectResponse($this->urlGenerator->generate('dashboard'));
         }
         return new RedirectResponse($this->urlGenerator->generate('app_event'));
     }

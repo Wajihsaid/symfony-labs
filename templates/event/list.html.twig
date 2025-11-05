@@ -1,0 +1,24 @@
+<table border="2">
+
+    <tr>
+        <th>Name</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Place</th>
+        <th>Category</th>
+    </tr>
+    {% for e in events %}
+    <tr>
+
+        <td>{{ e.name }}</td>
+        <td>{{ e.startDate | date }}</td>
+        <td>{{ e.endDate | date }}</td>
+        <td>{{ e.place }}</td>
+        <td>{{ e.category.name }}</td>
+        <td>
+            <a href="{{ path('app_event_delete',{'id':e.id}) }}">Delete</a>
+            <a href="{{ path('app_event_edit',{'id':e.id}) }}">Update</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

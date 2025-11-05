@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Search Events by Category{% endblock %}
+
+{% block body %}
+    <h1>Search Events by Category</h1>
+
+    {{ form_start(form) }}
+    {{ form_row(form.category) }}
+    <button type="submit">Search</button>
+    {{ form_end(form) }}
+
+    {% if events is not empty %}
+        <h2>Results:</h2>
+        <ul>
+            {% for event in events %}
+                <li>
+                    <strong>{{ event.name }}</strong> – Category: {{ event.category.name }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        {% if isSubmitted %}
+            <p>No events found for this category.</p>
+        {% endif %}
+    {% endif %}
+{% endblock %}
